@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nafis Kamal — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #080808;
+      --surface: #111111;
+      --surface-2: #1a1a1a;
+      --border: #222222;
+      --accent: #EAFF00;
+      --accent-2: #FF3D00;
+      --accent-3: #00D4FF;
+      --text: #F0EDE8;
+      --text-muted: #777777;
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 38px; height: 38px;
+      border: 1px solid rgba(234,255,0,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      opacity: 0.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* SECTIONS */
+    section {
+      padding: 8rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--accent);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 55%, rgba(234,255,0,0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(255,61,0,0.05) 0%, transparent 50%);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      opacity: 0.9;
+    }
+    .hero-tag::before { content: '>_'; opacity: 0.5; }
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(4.5rem, 11vw, 10rem);
+      line-height: 0.93;
+      letter-spacing: -0.04em;
+      margin-bottom: 2.5rem;
+    }
+    .hero-name .accent { color: var(--accent); display: block; }
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 3rem;
+      line-height: 1.85;
+      font-weight: 300;
+    }
+    .hero-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-main {
+      background: var(--accent);
+      color: #080808;
+      padding: 0.9rem 2.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+    .btn-main:hover { background: #fff; transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      padding: 0.9rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-ghost::after { content: '→'; transition: transform 0.2s; }
+    .btn-ghost:hover::after { transform: translateX(4px); }
+
+    .hero-skills {
+      margin-top: 5rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .skill-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--border);
+      letter-spacing: 0.06em;
+      transition: all 0.2s;
+    }
+    .skill-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+      text-align: right;
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* ABOUT */
+    #about { border-top: 1px solid var(--border); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+    .about-quote {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      position: relative;
+      padding-left: 2rem;
+    }
+    .about-quote::before {
+      content: '"';
+      position: absolute;
+      left: -0.2rem; top: -0.3em;
+      font-size: 4rem;
+      color: var(--accent);
+      font-family: Georgia, serif;
+      line-height: 1;
+      opacity: 0.8;
+    }
+    .quote-attr {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-top: 1.5rem;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.95;
+      font-weight: 300;
+    }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .about-highlight {
+      border-left: 2px solid var(--accent);
+      padding-left: 1.5rem;
+      margin-top: 2rem;
+    }
+    .about-highlight p { color: var(--text) !important; font-size: 1.05rem; }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 4rem;
+      line-height: 1;
+    }
+
+    /* PROJECTS */
+    #projects { border-top: 1px solid var(--border); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .project-card:hover .project-thumbnail-overlay { opacity: 1; }
+    .project-thumbnail {
+      width: 100%; aspect-ratio: 16/10;
+      position: relative; overflow: hidden;
+    }
+    .project-thumbnail svg { display: block; width: 100%; height: 100%; }
+    .project-thumbnail-overlay {
+      position: absolute; inset: 0;
+      background: rgba(234,255,0,0.08);
+      display: flex;
+      align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(2px);
+    }
+    .project-body { padding: 1.5rem; }
+    .project-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(8,8,8,0.96);
+      z-index: 5000;
+      display: flex;
+      align-items: center; justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(12px);
+      padding: 2rem;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-width: 900px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      transform: translateY(24px);
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-image { width: 100%; aspect-ratio: 16/9; display: block; }
+    .modal-content { padding: 2.5rem; }
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .modal-description {
+      color: var(--text-muted);
+      line-height: 1.95;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+    .modal-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .modal-tag {
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.4rem 1rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+    .modal-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* LEETCODE */
+    #leetcode { border-top: 1px solid var(--border); }
+    .lc-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .lc-stat { border: 1px solid var(--border); padding: 2rem; }
+    .lc-stat-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .lc-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .difficulty-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .difficulty-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      width: 60px;
+      letter-spacing: 0.06em;
+    }
+    .difficulty-label.easy { color: #00B894; }
+    .difficulty-label.medium { color: #FDCB6E; }
+    .difficulty-label.hard { color: #FF7675; }
+    .diff-bar-wrap { flex: 1; height: 3px; background: var(--surface-2); }
+    .diff-bar-fill { height: 100%; transition: width 1.6s cubic-bezier(0.23, 1, 0.32, 1); width: 0%; }
+    .easy-fill { background: #00B894; }
+    .medium-fill { background: #FDCB6E; }
+    .hard-fill { background: #FF7675; }
+    .diff-count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); width: 80px; text-align: right; }
+    .problems-list { border: 1px solid var(--border); margin-top: 3rem; }
+    .problems-header {
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .problem-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .problem-row:last-child { border-bottom: none; }
+    .problem-row:hover { background: var(--surface-2); }
+    .problem-name { font-size: 0.9rem; font-weight: 500; }
+    .diff-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.3rem 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-easy { color: #00B894; border: 1px solid rgba(0,184,148,0.3); }
+    .badge-medium { color: #FDCB6E; border: 1px solid rgba(253,203,110,0.3); }
+    .badge-hard { color: #FF7675; border: 1px solid rgba(255,118,117,0.3); }
+
+    /* BLOG */
+    #blog { border-top: 1px solid var(--border); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .blog-card {
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .blog-card:hover { border-color: var(--accent); background: var(--surface); }
+    .blog-date { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+    .blog-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.3; margin-bottom: 1rem; letter-spacing: -0.01em; }
+    .blog-excerpt { color: var(--text-muted); font-size: 0.88rem; line-height: 1.75; font-weight: 300; }
+    .blog-read-more {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-top: 1.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* CONTACT */
+    #contact { border-top: 1px solid var(--border); }
+    .contact-big {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      letter-spacing: -0.04em;
+      line-height: 0.93;
+      margin-bottom: 3.5rem;
+    }
+    .contact-big .accent { color: var(--accent); }
+    .contact-row { display: flex; gap: 7rem; align-items: flex-start; }
+    .contact-text { color: var(--text-muted); max-width: 400px; line-height: 1.85; font-weight: 300; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      transition: all 0.2s;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+    }
+    .contact-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(234,255,0,0.03); }
+    .contact-link svg { opacity: 0.5; flex-shrink: 0; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    footer .logo { font-family: var(--font-display); font-weight: 800; font-size: 1rem; }
+    footer .copy { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.06em; }
+
+    /* FADE-IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      nav { padding: 1.5rem 2.5rem; }
+      section { padding: 6rem 2.5rem; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .lc-stats { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { display: none; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.65rem; }
+      section { padding: 5rem 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .contact-row { flex-direction: column; gap: 2.5rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#hero">NK<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#leetcode" class="nav-link">LeetCode</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">CS Student &amp; Developer — Dhaka, Bangladesh</div>
+      <h1 class="hero-name">
+        NAFIS<br>
+        <span class="accent">KAMAL</span>
+      </h1>
+      <p class="hero-description">
+        CS student breaking into the industry. I build things that solve real problems — from full-stack applications to algorithmic solutions.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-main">View My Work</a>
+        <a href="#contact" class="btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-skills">
+        <span class="skill-chip">Django</span>
+        <span class="skill-chip">REST API</span>
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">Java</span>
+        <span class="skill-chip">C</span>
+        <span class="skill-chip">SQL</span>
+        <span class="skill-chip">DSA</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num">200+</span>
+        <span class="hero-stat-label">Problems Solved</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">3+</span>
+        <span class="hero-stat-label">Projects Built</span>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">About Me</div>
+    <div class="about-grid">
+      <div>
+        <blockquote class="about-quote">
+          Programs must be written for people to read, and only incidentally for machines to execute.
+        </blockquote>
+        <div class="quote-attr">— Hal Abelson &amp; Gerald Jay Sussman, SICP</div>
+      </div>
+      <div class="about-text fade-in">
+        <p>
+          I'm <strong>Nafis Kamal</strong>, a Computer Science student with a sharp focus on technical depth — not just making things work, but understanding <em>why</em> they work and how they could work better.
+        </p>
+        <p>
+          My approach is shaped by a belief that great code is readable, maintainable, and purposeful. I find myself drawn to the intersection of <strong>algorithms and product thinking</strong> — the place where clean abstractions meet real user problems.
+        </p>
+        <p>
+          When I'm not building projects, I'm grinding LeetCode, studying system design, or exploring how software can be both elegant and performant. I believe consistency compounds into mastery.
+        </p>
+        <div class="about-highlight">
+          <p>Currently seeking internship opportunities where I can contribute meaningfully, grow fast, and ship things people actually use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Work</div>
+    <h2 class="section-heading fade-in">Things I've built.</h2>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </section>
+
+  <!-- LEETCODE -->
+  <section id="leetcode">
+    <div class="section-label">Problem Solving</div>
+    <h2 class="section-heading fade-in">LeetCode Stats</h2>
+    <div class="lc-stats">
+      <div class="lc-stat fade-in"><div class="lc-stat-num">200+</div><div class="lc-stat-label">Problems Solved</div></div>
+      <div class="lc-stat fade-in"><div class="lc-stat-num">120</div><div class="lc-stat-label">Day Streak</div></div>
+      <div class="lc-stat fade-in"><div class="lc-stat-num">1500</div><div class="lc-stat-label">Contest Rating</div></div>
+    </div>
+    <div class="fade-in" id="diffBars">
+      <div class="difficulty-row">
+        <span class="difficulty-label easy">Easy</span>
+        <div class="diff-bar-wrap"><div class="diff-bar-fill easy-fill" data-width="74"></div></div>
+        <span class="diff-count">150 / 250</span>
+      </div>
+      <div class="difficulty-row">
+        <span class="difficulty-label medium">Medium</span>
+        <div class="diff-bar-wrap"><div class="diff-bar-fill medium-fill" data-width="60"></div></div>
+        <span class="diff-count">100 / 350</span>
+      </div>
+      <div class="difficulty-row">
+        <span class="difficulty-label hard">Hard</span>
+        <div class="diff-bar-wrap"><div class="diff-bar-fill hard-fill" data-width="37"></div></div>
+        <span class="diff-count">15 / 150</span>
+      </div>
+    </div>
+    <div class="problems-list fade-in">
+      <div class="problems-header">Recent Submissions</div>
+      <div class="problem-row"><span class="problem-name">Two Sum</span><span class="diff-badge badge-easy">Easy</span></div>
+      <div class="problem-row"><span class="problem-name">Longest Substring Without Repeating Characters</span><span class="diff-badge badge-medium">Medium</span></div>
+      <div class="problem-row"><span class="problem-name">Median of Two Sorted Arrays</span><span class="diff-badge badge-hard">Hard</span></div>
+      <div class="problem-row"><span class="problem-name">Binary Tree Level Order Traversal</span><span class="diff-badge badge-medium">Medium</span></div>
+      <div class="problem-row"><span class="problem-name">Trapping Rain Water</span><span class="diff-badge badge-hard">Hard</span></div>
+      <div class="problem-row"><span class="problem-name">Valid Parentheses</span><span class="diff-badge badge-easy">Easy</span></div>
+      <div class="problem-row"><span class="problem-name">Course Schedule II</span><span class="diff-badge badge-medium">Medium</span></div>
+      <div class="problem-row"><span class="problem-name">Reverse Linked List</span><span class="diff-badge badge-easy">Easy</span></div>
+    </div>
+  </section>
+
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="contact-big fade-in">LET'S<br><span class="accent">TALK.</span></h2>
+    <div class="contact-row">
+      <div>
+        <p class="contact-text">I'm always open to new opportunities, interesting conversations about tech, or just a solid engineering discussion. Don't hesitate to reach out.</p>
+        <a href="mailto:nafis.kamal.ii7@gmail.com" class="btn-main">Send me an email</a>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:nafis.kamal.ii7@gmail.com" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          nafis.kamal.ii7@gmail.com
+        </a>
+        <a href="https://github.com/Nafis-Kamal-CodeQuest" target="_blank" rel="noopener" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          github.com/nafiskamal
+        </a>
+        <a href="https://www.linkedin.com/in/nafis-kamal-657250373/" target="_blank" rel="noopener" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/nafiskamal
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">NK<span style="color:var(--accent)">.</span></div>
+    <div class="copy">© 2024 Nafis Kamal — Built with intention.</div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <svg class="modal-image" id="modalImage" viewBox="0 0 900 506" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="modal-content">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-description" id="modalDesc"></p>
+        <div class="modal-tech" id="modalTech"></div>
+        <div id="modalLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== PROJECT DATA =====
+    const projects = [
+      {
+        title: "Aizaah — Product Showcase & Ordering Platform",
+        short: "Live client site for an FMCG company — dynamic catalog, distributor logins, and bulk ordering.",
+        description: "A dynamic product showcase and ordering website built for Aizaah, an FMCG company, as a paid client project. The site pulls products from a Django backend rather than static pages, and includes a login system, product upload functionality, and discount ads. Requirements were gathered directly with the client and delivered under contract. 24 distributors use the platform to sign in and place bulk orders. Fully deployed and live in production with SSL.",
+        tech: ["Django", "Python", "Client Project", "Deployment", "SSL"],
+        link: "https://aizahfood.net",
+        svg: `<rect width="900" height="506" fill="#12130a"/>
+<circle cx="450" cy="240" r="180" fill="#eaff00" opacity="0.05"/>
+<circle cx="450" cy="240" r="120" fill="#eaff00" opacity="0.08"/>
+
+<text x="450" y="200" font-size="56" text-anchor="middle">🛒</text>
+<text x="450" y="260" fill="#eaff00" font-size="26" font-family="monospace" text-anchor="middle">AIZAAH</text>
+<text x="450" y="290" fill="#888" font-size="12" font-family="monospace" text-anchor="middle">
+Live Client Site • Distributor Orders • Django
+</text>
+
+<rect x="230" y="330" width="440" height="90" rx="10" fill="#1a1a0d"/>
+<rect x="250" y="350" width="140" height="10" rx="4" fill="#eaff00" opacity="0.4"/>
+<rect x="250" y="370" width="220" height="10" rx="4" fill="#eaff00" opacity="0.2"/>
+<rect x="250" y="390" width="180" height="10" rx="4" fill="#eaff00" opacity="0.3"/>
+
+<circle cx="620" cy="375" r="30" fill="#eaff00" opacity="0.2"/>
+<text x="620" y="382" font-size="16" text-anchor="middle">📦</text>`
+      },
+      {
+        title: "TurfSync — Sports Turf Booking Platform",
+        short: "Backend-heavy Django platform for booking sports turfs, with a conversion-focused landing page.",
+        description: "TurfSync is a sports turf booking platform aimed at the Dhaka market, with a Django (Python) backend handling booking logic and a production-quality landing page built with HTML, CSS, JS, and Tailwind for conversion-focused presentation. The project emphasizes solid backend architecture over frontend polish, and is being prepared for full deployment with a live database.",
+        tech: ["Django", "Python", "Tailwind CSS", "REST API"],
+        link: "https://github.com/Nafis-Kamal-CodeQuest",
+        svg: `<rect width="900" height="506" fill="#081208"/>
+<circle cx="450" cy="240" r="180" fill="#00ff88" opacity="0.05"/>
+<circle cx="450" cy="240" r="120" fill="#00ff88" opacity="0.08"/>
+
+<text x="450" y="200" font-size="56" text-anchor="middle">⚽</text>
+<text x="450" y="260" fill="#00ff88" font-size="26" font-family="monospace" text-anchor="middle">TURFSYNC</text>
+<text x="450" y="290" fill="#777" font-size="12" font-family="monospace" text-anchor="middle">
+Turf Booking • Dhaka Market • Django Backend
+</text>
+
+<rect x="230" y="330" width="440" height="90" rx="10" fill="#0d1a0f"/>
+<rect x="250" y="350" width="140" height="10" rx="4" fill="#00ff88" opacity="0.4"/>
+<rect x="250" y="370" width="220" height="10" rx="4" fill="#00ff88" opacity="0.2"/>
+<rect x="250" y="390" width="180" height="10" rx="4" fill="#00ff88" opacity="0.3"/>
+
+<circle cx="620" cy="375" r="30" fill="#00ff88" opacity="0.2"/>
+<text x="620" y="382" font-size="16" text-anchor="middle">📅</text>`
+      },
+      {
+        title: "ScholarMate — Offline-First AI Research Workspace",
+        short: "Cross-platform AI research tool with RAG-powered search, chat, and citation generation.",
+        description: "ScholarMate is an offline-first AI research workspace built as a CSE299 capstone at North South University, targeting web, Android, iOS, and Windows via Flutter. A single RAG pipeline powers semantic search, AI chat, auto-tagging, and citation generation, backed by FastAPI, Supabase (PostgreSQL + Auth), a local SQLite vector store, and Groq for cloud LLM calls. Features include verified citation generation via CrossRef/arXiv lookups, tag-based library filtering, reading progress tracking, and an in-progress knowledge graph view of the research library.",
+        tech: ["Flutter", "FastAPI", "Supabase", "RAG", "Python"],
+        link: "https://github.com/Nafis-Kamal-CodeQuest/ScholarMate",
+        svg: `<rect width="900" height="506" fill="#0a0a14"/>
+<circle cx="450" cy="240" r="180" fill="#00d4ff" opacity="0.05"/>
+<circle cx="450" cy="240" r="120" fill="#00d4ff" opacity="0.08"/>
+
+<text x="450" y="200" font-size="56" text-anchor="middle">📚</text>
+<text x="450" y="260" fill="#00d4ff" font-size="26" font-family="monospace" text-anchor="middle">SCHOLARMATE</text>
+<text x="450" y="290" fill="#777" font-size="12" font-family="monospace" text-anchor="middle">
+RAG Research Workspace • Offline-First • Flutter
+</text>
+
+<rect x="230" y="330" width="440" height="90" rx="10" fill="#111124"/>
+<rect x="250" y="350" width="140" height="10" rx="4" fill="#00d4ff" opacity="0.4"/>
+<rect x="250" y="370" width="220" height="10" rx="4" fill="#00d4ff" opacity="0.2"/>
+<rect x="250" y="390" width="180" height="10" rx="4" fill="#00d4ff" opacity="0.3"/>
+
+<circle cx="620" cy="375" r="30" fill="#00d4ff" opacity="0.2"/>
+<text x="620" y="382" font-size="16" text-anchor="middle">🧠</text>`
+      },
+      {
+        title: "PlantWise - AI Plant Disease Detection System",
+        short: "AI-powered plant disease detection with smart recommendations.",
+        description: "PlantWise is an AI-based plant disease detection system combined with a blogging platform for agriculture knowledge sharing. It uses image processing and machine learning to identify plant diseases and suggests possible treatments. The system stores user data and predictions using SQLite for lightweight and efficient database management. Built with a focus on helping farmers and plant enthusiasts make faster and smarter decisions.",
+        tech: ["Python", "Django", "SQLite", "API", "Machine Learning"],
+        link: "https://github.com/Nafis-Kamal-CodeQuest/PlantWise---AI-based-plant-disease-detection-system-and-blog-website",
+        svg: `<rect width="900" height="506" fill="#06140b"/>
+<circle cx="450" cy="260" r="180" fill="#00ff88" opacity="0.05"/>
+<circle cx="450" cy="260" r="120" fill="#00ff88" opacity="0.08"/>
+
+<text x="450" y="210" font-size="60" text-anchor="middle">🌿</text>
+<text x="450" y="270" fill="#00ff88" font-size="28" font-family="monospace" text-anchor="middle">PLANTWISE AI</text>
+<text x="450" y="300" fill="#777" font-size="12" font-family="monospace" text-anchor="middle">
+Disease Detection • Smart Farming • AI Diagnosis
+</text>
+
+<rect x="220" y="340" width="460" height="80" rx="10" fill="#0b1f14"/>
+<rect x="240" y="360" width="120" height="10" rx="4" fill="#00ff88" opacity="0.4"/>
+<rect x="240" y="380" width="200" height="10" rx="4" fill="#00ff88" opacity="0.2"/>
+<rect x="240" y="400" width="160" height="10" rx="4" fill="#00ff88" opacity="0.3"/>
+
+<circle cx="700" cy="380" r="35" fill="#00ff88" opacity="0.2"/>
+<text x="700" y="387" font-size="18" text-anchor="middle">🧠</text>`
+      },
+      {    title: "Personal Finance Tracker",
+           short: "Simple finance tracking system with income and expense analysis.",
+           description: "A personal finance management system that helps users track income, expenses, and savings in a structured way. It provides categorized transaction tracking, monthly summaries, and basic financial insights to improve budgeting habits. Designed with simplicity and clarity to help users understand their spending patterns and financial health over time.",
+           tech: ["Python", "Tkinter", "Pandas", "CSV Storage"],
+           link: "https://github.com/Nafis-Kamal-CodeQuest/Personal-Finance-Tracker-with-Graph",
+       svg: `<rect width="900" height="506" fill="#0a0f1a"/>
+<circle cx="250" cy="250" r="160" fill="#00d4ff" opacity="0.06"/>
+<circle cx="250" cy="250" r="100" fill="#00d4ff" opacity="0.1"/>
+
+<text x="250" y="220" font-size="60" text-anchor="middle">💰</text>
+<text x="250" y="280" fill="#00d4ff" font-size="26" font-family="monospace" text-anchor="middle">
+FINANCE TRACKER
+</text>
+<text x="250" y="310" fill="#666" font-size="12" font-family="monospace" text-anchor="middle">
+Income • Expenses • Budget Control
+</text>
+
+<!-- Chart -->
+<rect x="420" y="140" width="380" height="240" rx="12" fill="#111a2b"/>
+<polyline points="440,320 500,280 560,300 620,220 680,260 740,200 780,240"
+fill="none" stroke="#00d4ff" stroke-width="3"/>
+<polyline points="440,340 500,330 560,310 620,320 680,300 740,310 780,290"
+fill="none" stroke="#ffd700" stroke-width="2" opacity="0.7"/>
+
+<text x="440" y="390" fill="#555" font-size="10" font-family="monospace">EXPENSE TREND</text>
+<text x="740" y="390" fill="#00d4ff" font-size="12" font-family="monospace" text-anchor="end">$2,450</text>`
+      },
+      {
+        title: "Banking Management GUI System",
+        short: "Desktop banking system with secure account handling.",
+        description: "A desktop-based banking management system built with a graphical user interface that simulates core banking operations such as account creation, deposits, withdrawals, and balance checks. It uses serialization to securely store and retrieve user account data, ensuring persistence between sessions. The project focuses on secure data handling and structured object management in a banking environment.",
+        tech: ["Python", "Tkinter", "Serialization", "OOP"],
+      link: "https://github.com/Nafis-Kamal-CodeQuest/Banking-App-Gui",
+        svg: `<rect width="900" height="506" fill="#0b0b12"/>
+<circle cx="450" cy="220" r="170" fill="#ff3d5a" opacity="0.05"/>
+<circle cx="450" cy="220" r="110" fill="#ff3d5a" opacity="0.08"/>
+
+<text x="450" y="190" font-size="60" text-anchor="middle">🏦</text>
+<text x="450" y="250" fill="#ff3d5a" font-size="26" font-family="monospace" text-anchor="middle">
+BANKING SYSTEM
+</text>
+<text x="450" y="280" fill="#777" font-size="12" font-family="monospace" text-anchor="middle">
+Secure Accounts • Transactions • Serialization
+</text>
+
+<!-- Card UI -->
+<rect x="260" y="330" width="380" height="90" rx="12" fill="#151522"/>
+<rect x="280" y="350" width="140" height="10" rx="4" fill="#ff3d5a" opacity="0.4"/>
+<rect x="280" y="370" width="220" height="10" rx="4" fill="#ff3d5a" opacity="0.2"/>
+<rect x="280" y="390" width="180" height="10" rx="4" fill="#ff3d5a" opacity="0.3"/>
+
+<circle cx="620" cy="375" r="28" fill="#ff3d5a" opacity="0.2"/>
+<text x="620" y="382" font-size="16" text-anchor="middle">🔒</text>`
+      }
+    ];
+
+    // ===== RENDER PROJECT CARDS =====
+    const grid = document.getElementById('projectsGrid');
+    projects.forEach((p) => {
+      const card = document.createElement('div');
+      card.className = 'project-card fade-in';
+      card.innerHTML = `
+        <div class="project-thumbnail">
+          <svg viewBox="0 0 900 506" xmlns="http://www.w3.org/2000/svg">${p.svg}</svg>
+          <div class="project-thumbnail-overlay">View Details →</div>
+        </div>
+        <div class="project-body">
+          <h3 class="project-card-title">${p.title}</h3>
+          <p class="project-card-desc">${p.short}</p>
+          <div class="project-tags">${p.tech.map(t => `<span class="project-tag">${t}</span>`).join('')}</div>
+        </div>`;
+      card.addEventListener('click', () => openModal(p));
+      grid.appendChild(card);
+    });
+
+    // ===== MODAL =====
+    const overlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+
+    function openModal(p) {
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalDesc').textContent = p.description;
+      document.getElementById('modalTech').innerHTML = p.tech.map(t => `<span class="modal-tag">${t}</span>`).join('');
+      document.getElementById('modalLinks').innerHTML = `<a href="${p.link}" target="_blank" rel="noopener" class="btn-main">View on GitHub</a>`;
+      document.getElementById('modalImage').innerHTML = p.svg;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    modalClose.addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ===== CUSTOM CURSOR =====
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+    (function animateRing() {
+      rx += (mx - rx) * 0.13;
+      ry += (my - ry) * 0.13;
+      cursorRing.style.left = rx + 'px';
+      cursorRing.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+    document.querySelectorAll('a, button, .project-card, .blog-card, .skill-chip').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '18px'; cursor.style.height = '18px';
+        cursorRing.style.width = '56px'; cursorRing.style.height = '56px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px'; cursor.style.height = '10px';
+        cursorRing.style.width = '38px'; cursorRing.style.height = '38px';
+      });
+    });
+
+    // ===== NAVBAR SCROLL =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ===== ACTIVE NAV =====
+    const allSections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      allSections.forEach(s => { if (window.scrollY >= s.offsetTop - 220) current = s.id; });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    });
+
+    // ===== FADE-IN OBSERVER =====
+    const fadeObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
+
+    // ===== DIFFICULTY BARS =====
+    const barObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.diff-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('#diffBars').forEach(el => barObs.observe(el));
+  </script>
+</body>
+</html>
